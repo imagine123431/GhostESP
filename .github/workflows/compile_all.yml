@@ -105,13 +105,13 @@ jobs:
           - { name: "XIAO ESP32S3 Wio-SX1262", idf_target: "esp32s3", sdkconfig_file: "configs/sdkconfig.xiao_esp32s3_wio_sx1262",         zip_name: "XIAO_S3_WIO_SX1262.zip", ota: true, board_key: "xiao_esp32s3_wio_sx1262" }
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.10'
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         id: cache-idf
         with:
           path: |
