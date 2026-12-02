@@ -367,7 +367,7 @@ jobs:
           zip -j "$ZIP_FILE" "$ARTIFACT_DIR"/* || { echo "Failed to create ZIP $ZIP_FILE"; exit 1; }
           ls -lh "$ZIP_FILE"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: artifact-${{ matrix.target.zip_name }}
           path: ${{ matrix.target.zip_name }}
@@ -414,7 +414,7 @@ jobs:
 
       - name: Upload OTA manifest fragment
         if: matrix.target.ota == true && github.event_name == 'workflow_dispatch' && github.event.inputs.buildType != 'build-only'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: ota-fragment-${{ matrix.target.board_key }}
           path: ota_manifest_fragment/${{ matrix.target.board_key }}.json
